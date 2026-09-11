@@ -31,6 +31,8 @@ kubectl apply -f https://raw.githubusercontent.com/tg123/sshpiper/master/plugin/
 
 most parameters are the same as in [yaml](../yaml/)
 
+When `from.username_regex_match` is true, regex capture groups from `from.username` can be referenced in both `to.username` and `to.host` (for example, `$1`).
+
 A full sample can be found [here](sample.yaml)
 
 For password passthrough, leave `spec.to.private_key_secret` and `spec.to.password_secret` unset and kubectl-exec disabled. The upstream SSH server verifies the client's password. If a pipe uses either Secret or the exec bridge, each `from` entry must verify the client with authorized keys or `htpasswd_data` / `htpasswd_file`. Entries without a verifier are skipped.
